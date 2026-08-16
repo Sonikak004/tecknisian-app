@@ -72,6 +72,13 @@ export default function SignupScreen({ navigation }) {
         >
           <Text style={[styles.roleText, role === 'vendor' && styles.roleTextActive]}>Vendor</Text>
         </TouchableOpacity>
+
+        <TouchableOpacity 
+          style={[styles.roleButton, role === 'admin' && styles.roleButtonActive]}
+          onPress={() => setRole('admin')}
+        >
+          <Text style={[styles.roleText, role === 'admin' && styles.roleTextActive]}>Admin</Text>
+        </TouchableOpacity>
       </View>
 
       <TouchableOpacity style={styles.button} onPress={signUpWithEmail} disabled={loading}>

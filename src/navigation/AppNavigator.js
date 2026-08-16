@@ -9,6 +9,7 @@ import LoginScreen from '../screens/LoginScreen';
 import SignupScreen from '../screens/SignupScreen';
 import CustomerHomeScreen from '../screens/CustomerHomeScreen';
 import VendorDashboardScreen from '../screens/VendorDashboardScreen';
+import AdminDashboardScreen from '../screens/AdminDashboardScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -82,6 +83,9 @@ export default function AppNavigator() {
             <Stack.Screen name="Login" component={LoginScreen} />
             <Stack.Screen name="Signup" component={SignupScreen} />
           </>
+        ) : role === 'admin' ? (
+          // ADMIN STACK
+          <Stack.Screen name="AdminDashboard" component={AdminDashboardScreen} />
         ) : role === 'vendor' ? (
           // VENDOR STACK
           <Stack.Screen name="VendorDashboard" component={VendorDashboardScreen} />
