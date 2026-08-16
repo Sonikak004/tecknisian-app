@@ -10,24 +10,21 @@ export default function SignupScreen({ navigation }) {
 
   async function signUpWithEmail() {
     setLoading(true);
-    // 1. Sign up the user in Supabase Auth
+    // 1. Sign up the user and pass the role in metadata
     const { data, error } = await supabase.auth.signUp({
       email: email,
       password: password,
+      options: {
+        data: {
+          role: role
+        }
+      }
     });
 
     if (error) {
       Alert.alert('Error', error.message);
-    } else if (data.user) {
-      // 2. Insert the user role into the 'profiles' table (we will create this table in Supabase later)
-      const { error: profileError } = await supabase
-        .from('profiles')
-        .insert([{ id: data.user.id, email: email, role: role }]);
-      
-      if (profileError) {
-        console.error("Profile creation error:", profileError);
-      }
-      Alert.alert('Success', 'Check your email for the confirmation link, or simply log in if auto-confirm is enabled.');
+    } else {
+      Alert.alert('Success', 'Account created! You can now log in.');
       navigation.navigate('Login');
     }
     setLoading(false);
